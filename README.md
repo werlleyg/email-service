@@ -3,7 +3,7 @@
 Para entender como funciona Clean Architecture sugiro a leitura do artigo [Clean Architecture: descubra o que é e onde aplicar Arquitetura Limpa](https://zup.com.br/blog/clean-architecture-arquitetura-limpa/), onde traz uma breve explicação sobre o assunto e aborda a versão mais singela tratada/adaptada neste projeto, o qual adaptamos para:
 
 ```
-main > infrastructure > domain
+application > infrastructure > domain
 ```
 
 ### 2 - Passo: Planejamento de projeto
@@ -31,7 +31,3 @@ Dificilmente um projeto será intocável. Haverá sempre um motivo para realizar
 - **Fragilidade:** Este é um sintoma muito assustador e alarmante. Fragilidade é a tendência que o sistema tem de quebrar de formas inesperadas e inexplicáveis. Dependências ocultas/desconhecidas tornam os sistemas fáceis de quebrar, e as consequ6encias de mudança são imprevisíveis.
 
 - **Negligência:** Cuidado, pois ao negligenciar um cenário de bagunça pode acabar incentivando outras pessoas a propagar a bagunça, a desordem pode aumentar e o software apodrecer com o tempo. Lembre-se, se você trabalha em um ambiente organizado é provavel que continue evitando a bagunça, mas o contrário também pode ser verdade. A bagunça não é sua? NÃO TEM PROBLEMA. Use e abuse do pricípio do escoteiro "_Ao sair, deixe sempre um lugar melhor do que quando o encontrou_".
-
-## Anotações sobre DDD
-
-- A entidade deve ser pura, sem nenhuma influência de framework.
