@@ -1,4 +1,4 @@
-import { NodeEnvEnum } from "./environment.enum";
+import { type NodeEnvEnum } from "./environment.enum";
 
 export interface IConfig {
   NODE_ENV: NodeEnvEnum;

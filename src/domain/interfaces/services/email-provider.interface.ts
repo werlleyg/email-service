@@ -1,20 +1,20 @@
-import { Either } from "../../../shared/either";
-import { BaseException } from "../../exceptions";
+import { type Either } from "../../../shared/either";
+import { type BaseException } from "../../exceptions";
 
 interface EmailProviderService {
-  sendEmail(
-    params: EmailProviderService.Params,
-  ): Promise<EmailProviderService.Result>;
+  sendEmail: (
+    params: EmailProviderService.SendMail.Input,
+  ) => Promise<EmailProviderService.SendMail.Output>;
 }
 
-namespace EmailProviderService {
-  export type Params = {
+namespace EmailProviderService.SendMail {
+  export type Input = {
     to: string;
     subject: string;
     body: string;
   };
 
-  export type Result = Either<
+  export type Output = Either<
     BaseException,
     {
       id: string;
@@ -22,4 +22,4 @@ namespace EmailProviderService {
   >;
 }
 
-export { EmailProviderService };
+export type { EmailProviderService };

@@ -1,13 +1,11 @@
-import { EmailProviderService } from "../interfaces/services";
-import { SendEmailUseCase } from "../interfaces/usecases";
+import { type EmailProviderService } from "../interfaces/services";
+import { type SendEmailUseCase } from "../interfaces/usecases";
 import { UndefinedException } from "../exceptions";
 
 class ImplSendEmailUseCase implements SendEmailUseCase {
-  constructor(private emailServices: EmailProviderService[]) {}
+  constructor(private readonly emailServices: EmailProviderService[]) {}
 
-  async exec(
-    params: SendEmailUseCase.params,
-  ): Promise<SendEmailUseCase.result> {
+  async exec(params: SendEmailUseCase.Input): Promise<SendEmailUseCase.Output> {
     if (this.emailServices.length === 0) {
       throw new UndefinedException(
         "No email service was able to send the email.",
@@ -16,20 +14,20 @@ class ImplSendEmailUseCase implements SendEmailUseCase {
 
     const { message, ...rest } = params;
 
-    const payload: EmailProviderService.Params = {
+    const data: EmailProviderService.SendMail.Input = {
       ...rest,
       body: message,
     };
 
-    return this._iterateEmailServices(payload);
+    return await this._iterateEmailServices(data);
   }
 
   async _iterateEmailServices(
-    payload: EmailProviderService.Params,
-  ): Promise<SendEmailUseCase.result> {
+    data: EmailProviderService.SendMail.Input,
+  ): Promise<SendEmailUseCase.Output> {
     for (const emailService of this.emailServices) {
       const idx = this.emailServices.indexOf(emailService);
-      const result = await emailService.sendEmail(payload);
+      const result = await emailService.sendEmail(data);
       if (result.isLeft()) {
         console.log(
           `Email service ${emailService.constructor.name} failed:`,

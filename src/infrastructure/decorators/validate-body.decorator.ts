@@ -1,5 +1,5 @@
-import { ZodType } from "zod";
-import { Request, Response, NextFunction } from "express";
+import { type ZodType } from "zod";
+import { type Request, type Response, NextFunction } from "express";
 import { BadRequestException } from "../../domain/exceptions";
 
 export function ValidateBody(schema: ZodType) {

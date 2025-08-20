@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { SendEmailUseCase } from "../../domain/interfaces/usecases";
+import { type SendEmailUseCase } from "../../domain/interfaces/usecases";
 import { ValidateBody } from "../decorators";
 import { sendEmailSchema } from "./validators";
 
@@ -8,7 +8,7 @@ class EmailController {
 
   @ValidateBody(sendEmailSchema)
   async sendEmail(request: Request, response: Response): Promise<any> {
-    const inputDto: SendEmailUseCase.params = request.body;
+    const inputDto: SendEmailUseCase.Input = request.body;
 
     const result = await this.sendEmailUseCase.exec(inputDto);
 

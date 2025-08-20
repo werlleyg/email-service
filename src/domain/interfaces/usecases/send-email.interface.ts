@@ -1,17 +1,17 @@
 interface SendEmailUseCase {
-  exec(params: SendEmailUseCase.params): Promise<SendEmailUseCase.result>;
+  exec: (params: SendEmailUseCase.Input) => Promise<SendEmailUseCase.Output>;
 }
 
 namespace SendEmailUseCase {
-  export type params = {
+  export type Input = {
     to: string;
     subject: string;
     message: string;
   };
 
-  export type result = {
+  export type Output = {
     id: string;
   };
 }
 
-export { SendEmailUseCase };
+export type { SendEmailUseCase };

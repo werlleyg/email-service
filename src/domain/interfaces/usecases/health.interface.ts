@@ -1,9 +1,9 @@
 interface HealthUseCase {
-  exec(): Promise<HealthUseCase.result>;
+  exec: () => Promise<HealthUseCase.Output>;
 }
 
 namespace HealthUseCase {
-  export type result = {
+  export type Output = {
     uptime: number;
     status: string;
     timestamp: string;
@@ -11,4 +11,4 @@ namespace HealthUseCase {
   };
 }
 
-export { HealthUseCase };
+export type { HealthUseCase };

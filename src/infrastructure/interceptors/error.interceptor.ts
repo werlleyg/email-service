@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { type NextFunction, type Request, type Response } from "express";
 import { BaseException } from "../../domain/exceptions";
 import { ZodError } from "zod";
 

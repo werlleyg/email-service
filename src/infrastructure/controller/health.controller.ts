@@ -1,6 +1,5 @@
-import { Request, Response } from "express";
-import { HealthUseCase } from "../../domain/interfaces/usecases";
-import { ValidateBody } from "../decorators";
+import { type Request, type Response } from "express";
+import { type HealthUseCase } from "../../domain/interfaces/usecases";
 
 class HealthController {
   constructor(private readonly healthUseCase: HealthUseCase) {}

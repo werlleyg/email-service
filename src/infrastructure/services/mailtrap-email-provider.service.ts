@@ -1,6 +1,6 @@
-import { AxiosError } from "axios";
+import { type AxiosError } from "axios";
 import { ExternalServiceException } from "../../domain/exceptions";
-import { EmailProviderService } from "../../domain/interfaces/services";
+import { type EmailProviderService } from "../../domain/interfaces/services";
 import { left, right } from "../../shared/either";
 
 import { AppConfig } from "../../shared/config/environment";
@@ -19,7 +19,7 @@ class MailtrapEmailProviverService implements EmailProviderService {
     });
   }
 
-  _createParams(params: EmailProviderService.Params) {
+  _createParams(params: EmailProviderService.SendMail.Input) {
     const { body, subject, to } = params;
     return {
       from: {
@@ -27,23 +27,23 @@ class MailtrapEmailProviverService implements EmailProviderService {
         email: AppConfig.MAILTRAP_SENDER_EMAIL,
       },
       to: [{ email: to }],
-      subject: subject,
+      subject,
       text: body,
     };
   }
 
   async sendEmail(
-    params: EmailProviderService.Params,
-  ): Promise<EmailProviderService.Result> {
+    params: EmailProviderService.SendMail.Input,
+  ): Promise<EmailProviderService.SendMail.Output> {
     const mailtrapParams = this._createParams(params);
     try {
-      const result = await this._emailProvider!.send(mailtrapParams);
+      const result = await this._emailProvider.send(mailtrapParams);
 
       return right({ id: result.message_ids[0] });
     } catch (error: any) {
       error as AxiosError;
       console.error("Mailtrap send error:", error);
-      return Promise.resolve(
+      return await Promise.resolve(
         left(new ExternalServiceException(error.message, error.stack)),
       );
     }

@@ -49,10 +49,10 @@ const handleEither = <L, R>(
   handleRight: (right: R) => void,
 ): void => {
   if (either.isLeft()) {
-    handleLeft(either.value as L);
+    handleLeft(either.value);
   } else {
-    handleRight((either as Right<R>).value);
+    handleRight(either.value);
   }
 };
 
-export { Either, Left, Right, left, right, handleEither };
+export { type Either, Left, Right, left, right, handleEither };

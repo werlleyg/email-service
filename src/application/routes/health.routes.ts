@@ -1,6 +1,6 @@
 import { Router } from "express";
+import { HealthController } from "../../infrastructure/controller";
 import { ImplHealthUseCase } from "../../domain/usecases/health.usecase";
-import { HealthController } from "../../infrastructure/controller/health.controller";
 
 const healthUseCase = new ImplHealthUseCase();
 const healthController = new HealthController(healthUseCase);

@@ -1,5 +1,5 @@
 import { ExternalServiceException } from "../../domain/exceptions";
-import { EmailProviderService } from "../../domain/interfaces/services";
+import { type EmailProviderService } from "../../domain/interfaces/services";
 import { left, right } from "../../shared/either";
 
 import AWS from "aws-sdk";
@@ -24,7 +24,7 @@ class SesEmailProviverService implements EmailProviderService {
     this._emailProvider = new AWS.SES({ apiVersion: _API_VERSION });
   }
 
-  _createParams(params: EmailProviderService.Params) {
+  _createParams(params: EmailProviderService.SendMail.Input) {
     return {
       Destination: {
         ToAddresses: [
@@ -54,16 +54,16 @@ class SesEmailProviverService implements EmailProviderService {
   }
 
   async sendEmail(
-    params: EmailProviderService.Params,
-  ): Promise<EmailProviderService.Result> {
+    params: EmailProviderService.SendMail.Input,
+  ): Promise<EmailProviderService.SendMail.Output> {
     const sesParams = this._createParams(params);
     try {
-      const sendPromise = this._emailProvider!.sendEmail(sesParams).promise();
+      const sendPromise = this._emailProvider.sendEmail(sesParams).promise();
       const result = await sendPromise;
       return right({ id: result.MessageId });
     } catch (error: any) {
       error as AWS.AWSError;
-      return Promise.resolve(
+      return await Promise.resolve(
         left(new ExternalServiceException(error.message, error.stack)),
       );
     }

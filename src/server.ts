@@ -1,4 +1,4 @@
-import express, { Request, Response } from "express";
+import express, { type Request, type Response } from "express";
 
 // Create express app
 const app = express();
@@ -9,12 +9,13 @@ app.use(express.json());
 // Send mail endpoint
 app.post("/send", async (req: Request, res: Response) => {
   const body = req.body as unknown as { to: string; message: string };
-  const to = (body.to as string) ?? "-";
-  const message = (body.message as string) ?? "-";
+  const to = body.to ?? "-";
+  const message = body.message ?? "-";
 
   // Check if to is valid email
-  if (!to || !to.includes("@"))
+  if (!to || !to.includes("@")) {
     return res.status(400).json({ error: "Invalid email address" });
+  }
 
   const resultId = await sendMail(to, message);
 
@@ -23,7 +24,7 @@ app.post("/send", async (req: Request, res: Response) => {
 
 // Send mail with provider
 async function sendMail(to: string, message: string): Promise<string> {
-  return new Promise((resolve) => {
+  return await new Promise((resolve) => {
     setTimeout(() => {
       console.log(`Mail sent to: ${to} with message: ${message}`);
       resolve("unique-id-12345"); // Simulating a unique ID for the sent mail
@@ -33,7 +34,7 @@ async function sendMail(to: string, message: string): Promise<string> {
 
 // Start the server
 app.listen(3000, () => {
-  console.log(`[patterns | Server started on port 3000]`);
+  console.log("[patterns | Server started on port 3000]");
 });
 
 export default app;

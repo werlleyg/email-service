@@ -2,7 +2,7 @@ import path from "path";
 import dotenv from "dotenv";
 import { NodeEnvEnum } from "./environment.enum";
 import { z } from "zod";
-import { IConfig } from "./environment.interface";
+import { type IConfig } from "./environment.interface";
 
 const loadEnvConfig = (): void => {
   // Normalize NODE_ENV to uppercase before selecting the env file
